@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lucas Fernandes | Personal Trainer</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"/>
+
+  <style>
+    :root {
+      --black: #070707;
+      --dark: #111111;
+      --dark-2: #181818;
+      --white: #ffffff;
+      --text: #d8d8d8;
+      --muted: #9b9b9b;
+      --orange: #ff6b00;
+      --orange-2: #ff8c1a;
+      --border: rgba(255, 255, 255, .10);
+      --shadow: 0 24px 70px rgba(0, 0, 0, .45);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Montserrat", Arial, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    button {
+      font-family: inherit;
+      border: 0;
+      cursor: pointer;
+    }
+
+    .container {
+      width: min(92%, 1180px);
+      margin: auto;
+    }
+
+    .highlight {
+      color: var(--orange);
+    }
+
+    header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 1000;
+      background: rgba(7, 7, 7, .86);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar {
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .logo span {
+      color: var(--orange);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+    }
+
+    .nav-links a {
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      transition: .25s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus {
+      color: var(--orange);
+      outline: none;
+    }
+
+    .navbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .social-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255,255,255,.06);
+      border: 1px solid var(--border);
+      color: var(--white);
+      transition: .25s;
+      font-size: 18px;
+    }
+
+    .social-btn:hover,
+    .social-btn:focus {
+      background: var(--orange);
+      transform: translateY(-3px);
+      outline: none;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 14px 25px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--orange), var(--orange-2));
+      color: var(--white);
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .4px;
+      box-shadow: 0 14px 35px rgba(255, 107, 0, .28);
+      transition: .25s;
+    }
+
+    .btn:hover,
+    .btn:focus {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 45px rgba(255, 107, 0, .42);
+      outline: none;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,.18);
+      box-shadow: none;
+    }
+
+    .btn-outline:hover,
+    .btn-outline:focus {
+      border-color: var(--orange);
+      background: rgba(255, 107, 0, .12);
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255,255,255,.07);
+      color: var(--white);
+      font-size: 22px;
+      border: 1px solid var(--border);
+    }
+
+    .hero {
+      min-height: 100vh;
+      padding: 130px 0 80px;
+      display: flex;
+      align-items: center;
+      background:
+        radial-gradient(circle at 80% 20%, rgba(255, 107, 0, .26), transparent 34%),
+        linear-gradient(135deg, #050505 0%, #121212 55%, #070707 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size: 54px 54px;
+      mask-image: linear-gradient(to bottom, black, transparent 85%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 52px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: rgba(255, 107, 0, .12);
+      border: 1px solid rgba(255, 107, 0, .28);
+      color: var(--orange-2);
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 7vw, 78px);
+      line-height: .95;
+      text-transform: uppercase;
+      letter-spacing: -2px;
+      margin-bottom: 22px;
+    }
+
+    .hero p {
+      color: var(--text);
+      font-size: 18px;
+      line-height: 1.8;
+      max-width: 610px;
+      margin-bottom: 30px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 34px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      max-width: 650px;
+    }
+
+    .stat {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.055);
+      border: 1px solid var(--border);
+    }
+
+    .stat strong {
+      display: block;
+      color: var(--orange);
+      font-size: 28px;
+      margin-bottom: 4px;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .hero-card {
+      position: relative;
+      border-radius: 32px;
+      padding: 16px;
+      background: linear-gradient(145deg, rgba(255,107,0,.35), rgba(255,255,255,.06));
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 107, 0, .28);
+    }
+
+    .hero-card img {
+      width: 100%;
+      height: 560px;
+      object-fit: cover;
+      border-radius: 24px;
+      filter: grayscale(.15) contrast(1.05);
+    }
+
+    .floating-card {
+      position: absolute;
+      left: -22px;
+      bottom: 38px;
+      max-width: 230px;
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(7, 7, 7, .86);
+      border: 1px solid rgba(255, 107, 0, .28);
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
+    }
+
+    .floating-card strong {
+      display: block;
+      color: var(--orange);
+      margin-bottom: 6px;
+    }
+
+    .floating-card p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    section {
+      padding: 96px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 54px;
+    }
+
+    .section-title span {
+      color: var(--orange);
+      font-weight: 900;
+      text-transform: uppercase;
+      font-size: 13px;
+      letter-spacing: 1.8px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(32px, 5vw, 48px);
+      margin: 12px 0;
+      letter-spacing: -1px;
+    }
+
+    .section-title p {
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    .about {
+      background: var(--dark);
+    }
+
+    .about-content {
+      display: grid;
+      grid-template-columns: .95fr 1.05fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .about-image {
+      border-radius: 30px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .about-image img {
+      height: 510px;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    .about-text h3 {
+      font-size: clamp(30px, 4vw, 46px);
+      line-height: 1.08;
+      margin-bottom: 20px;
+    }
+
+    .about-text p {
+      color: var(--text);
+      line-height: 1.8;
+      margin-bottom: 18px;
+      font-size: 16px;
+    }
+
+    .check-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 26px 0 30px;
+      list-style: none;
+    }
+
+    .check-list li {
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+    }
+
+    .check-list i {
+      color: var(--orange);
+    }
+
+    .services {
+      background: var(--black);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      min-height: 230px;
+      background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 28px;
+      transition: .25s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(255, 107, 0, .55);
+      box-shadow: 0 22px 45px rgba(255, 107, 0, .10);
+    }
+
+    .card i {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 107, 0, .13);
+      color: var(--orange);
+      font-size: 24px;
+      margin-bottom: 18px;
+    }
+
+    .card h3 {
+      font-size: 19px;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 14px;
+    }
+
+    .results {
+      background: var(--dark);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .gallery-item {
+      position: relative;
+      min-height: 350px;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      min-height: 350px;
+      object-fit: cover;
+      transition: .45s;
+      filter: grayscale(.12);
+    }
+
+    .gallery-item::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,.88), transparent 65%);
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.08);
+    }
+
+    .caption {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      bottom: 24px;
+      z-index: 1;
+    }
+
+    .caption h3 {
+      font-size: 23px;
+      margin-bottom: 8px;
+    }
+
+    .caption p {
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .plans {
+      background: var(--black);
+    }
+
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+      align-items: stretch;
+    }
+
+    .plan {
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 34px;
+      position: relative;
+      transition: .25s;
+    }
+
+    .plan:hover {
+      transform: translateY(-8px);
+      border-color: rgba(255, 107, 0, .45);
+    }
+
+    .plan.featured {
+      border: 2px solid var(--orange);
+      box-shadow: 0 0 0 8px rgba(255,107,0,.06), 0 30px 70px rgba(255,107,0,.12);
+      transform: translateY(-10px);
+    }
+
+    .badge {
+      position: absolute;
+      top: -16px;
+      left: 30px;
+      background: var(--orange);
+      color: var(--white);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .plan h3 {
+      font-size: 25px;
+      margin-bottom: 14px;
+    }
+
+    .price {
+      font-size: 42px;
+      font-weight: 900;
+      color: var(--orange);
+      margin-bottom: 22px;
+    }
+
+    .price span {
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .plan ul {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .plan li {
+      color: var(--text);
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      line-height: 1.5;
+      font-size: 15px;
+    }
+
+    .plan li i {
+      color: var(--orange);
+      margin-top: 3px;
+    }
+
+    .testimonials {
+      background: var(--dark);
+    }
+
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .testimonial {
+      padding: 28px;
+      border-radius: 26px;
+      background: rgba(255,255,255,.055);
+      border: 1px solid var(--border);
+    }
+
+    .stars {
+      color: var(--orange);
+      margin-bottom: 16px;
+      letter-spacing: 2px;
+    }
+
+    .testimonial p {
+      color: var(--text);
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    .testimonial strong {
+      color: var(--white);
+    }
+
+    .cta {
+      text-align: center;
+      background:
+        linear-gradient(rgba(0,0,0,.78), rgba(0,0,0,.86)),
+        url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1600&q=80");
+      background-size: cover;
+      background-position: center;
+    }
+
+    .cta h2 {
+      font-size: clamp(34px, 5vw, 58px);
+      margin-bottom: 18px;
+      text-transform: uppercase;
+    }
+
+    .cta p {
+      color: var(--text);
+      font-size: 18px;
+      line-height: 1.7;
+      max-width: 700px;
+      margin: 0 auto 30px;
+    }
+
+    footer {
+      background: #030303;
+      border-top: 1px solid var(--border);
+      padding: 42px 0;
+    }
+
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      gap: 28px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand strong {
+      font-size: 22px;
+      text-transform: uppercase;
+    }
+
+    .footer-brand span {
+      color: var(--orange);
+    }
+
+    .footer-brand p {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .social-footer {
+      display: flex;
+      gap: 12px;
+    }
+
+    .social-footer a {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255,255,255,.07);
+      border: 1px solid var(--border);
+      color: var(--white);
+      transition: .25s;
+    }
+
+    .social-footer a:hover,
+    .social-footer a:focus {
+      background: var(--orange);
+      transform: translateY(-3px);
+      outline: none;
+    }
+
+    .mobile-menu {
+      display: none;
+    }
+
+    @media (max-width: 980px) {
+      .nav-links,
+      .desktop-cta {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: grid;
+        place-items: center;
+      }
+
+      .mobile-menu {
+        position: fixed;
+        top: 78px;
+        left: 0;
+        right: 0;
+        display: none;
+        background: rgba(7,7,7,.98);
+        border-bottom: 1px solid var(--border);
+        padding: 22px;
+      }
+
+      .mobile-menu.active {
+        display: block;
+      }
+
+      .mobile-menu a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: var(--white);
+        padding: 17px 0;
+        border-bottom: 1px solid var(--border);
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+
+      .mobile-menu .btn {
+        margin-top: 18px;
+        width: 100%;
+      }
+
+      .hero-content,
+      .about-content,
+      .plan-grid,
+      .testimonial-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        text-align: center;
+      }
+
+      .hero p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .hero-stats {
+        margin: auto;
+      }
+
+      .floating-card {
+        left: 20px;
+      }
+
+      .cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .gallery {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .plan.featured {
+        transform: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        width: 91%;
+      }
+
+      .navbar {
+        height: 72px;
+      }
+
+      .logo {
+        font-size: 18px;
+      }
+
+      .navbar-actions {
+        gap: 7px;
+      }
+
+      .social-btn {
+        width: 39px;
+        height: 39px;
+        font-size: 16px;
+      }
+
+      .menu-toggle {
+        width: 39px;
+        height: 39px;
+      }
+
+      .mobile-menu {
+        top: 72px;
+      }
+
+      .hero {
+        padding-top: 110px;
+        padding-bottom: 56px;
+        min-height: auto;
+      }
+
+      .eyebrow {
+        font-size: 11px;
+      }
+
+      .hero h1 {
+        letter-spacing: -1px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .hero-buttons .btn {
+        width: 100%;
+      }
+
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card img {
+        height: 390px;
+      }
+
+      .floating-card {
+        display: none;
+      }
+
+      section {
+        padding: 72px 0;
+      }
+
+      .section-title {
+        margin-bottom: 36px;
+      }
+
+      .about-image img {
+        height: 370px;
+      }
+
+      .check-list,
+      .cards,
+      .gallery,
+      .plan-grid,
+      .testimonial-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        min-height: auto;
+      }
+
+      .gallery-item,
+      .gallery-item img {
+        min-height: 310px;
+      }
+
+      .plan {
+        padding: 28px;
+      }
+
+      .price {
+        font-size: 36px;
+      }
+
+      .footer-content {
+        text-align: center;
+        justify-content: center;
+      }
+
+      .social-footer {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container navbar">
+    <a href="#" class="logo" aria-label="Início do site Lucas Fernandes">
+      Lucas <span>Fernandes</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Menu principal">
+      <a href="#sobre">Sobre</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#resultados">Resultados</a>
+      <a href="#planos">Planos</a>
+      <a href="#contato">Contato</a>
+    </nav>
+
+    <div class="navbar-actions">
+      <a class="social-btn" href="https://www.instagram.com/personal.lucasfernandes/?utm_source=ig_web_button_share_sheet" target="_blank" aria-label="Instagram de Lucas Fernandes">
+        <i class="fa-brands fa-instagram"></i>
+      </a>
+
+      <a class="social-btn" href="https://wa.me/5519991528271" target="_blank" aria-label="WhatsApp de Lucas Fernandes">
+        <i class="fa-brands fa-whatsapp"></i>
+      </a>
+
+      <a class="btn desktop-cta" href="https://wa.me/5519991528271?text=Olá,%20quero%20agendar%20uma%20avaliação" target="_blank">
+        Agendar
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </div>
+
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Menu mobile">
+    <a href="#sobre">Sobre <i class="fa-solid fa-arrow-right"></i></a>
+    <a href="#servicos">Serviços <i class="fa-solid fa-arrow-right"></i></a>
+    <a href="#resultados">Resultados <i class="fa-solid fa-arrow-right"></i></a>
+    <a href="#planos">Planos <i class="fa-solid fa-arrow-right"></i></a>
+    <a href="#contato">Contato <i class="fa-solid fa-arrow-right"></i></a>
+
+    <a class="btn" href="https://wa.me/5519991528271?text=Olá,%20quero%20agendar%20uma%20avaliação" target="_blank">
+      <i class="fa-brands fa-whatsapp"></i>
+      Agendar avaliação
+    </a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="inicio">
+  <div class="container hero-content">
+    <div class="hero-text">
+      <div class="eyebrow">
+        <i class="fa-solid fa-bolt"></i>
+        Personal Trainer
+      </div>
+
+      <h1>
+        Lucas <span class="highlight">Fernandes</span>
+      </h1>
+
+      <p>
+        Te ajudo a começar e melhorar na corrida com treinos personalizados de musculação e corrida.
+        Acompanhamento online e presencial para você evoluir com segurança.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="https://wa.me/5519991528271?text=Olá,%20quero%20começar%20meu%20acompanhamento" target="_blank" class="btn">
+          <i class="fa-brands fa-whatsapp"></i>
+          Começar agora
+        </a>
+
+        <a href="#resultados" class="btn btn-outline">
+          Ver resultados
+        </a>
+      </div>
+
+      <div class="hero-stats" aria-label="Números de destaque">
+        <div class="stat">
+          <strong>+150</strong>
+          <span>alunos acompanhados</span>
+        </div>
+
+        <div class="stat">
+          <strong>6 anos</strong>
+          <span>de experiência</span>
+        </div>
+
+        <div class="stat">
+          <strong>4.9</strong>
+          <span>avaliação média</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=900&q=80" alt="Personal trainer orientando treino na academia" loading="lazy">
+
+      <div class="floating-card">
+        <strong>Musculação + Corrida</strong>
+        <p>Treino integrado para melhorar performance e alcançar seus objetivos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="sobre">
+  <div class="container about-content">
+    <div class="about-image">
+      <img src="https://images.unsplash.com/photo-1571019613914-85f342c6a11e?auto=format&fit=crop&w=900&q=80" alt="Aluno realizando exercício com acompanhamento" loading="lazy">
+    </div>
+
+    <div class="about-text">
+      <span class="eyebrow">
+        <i class="fa-solid fa-user-check"></i>
+        Sobre o profissional
+      </span>
+
+      <h3>Quem é <span class="highlight">Lucas Fernandes?</span></h3>
+
+      <p>
+        Lucas Fernandes é personal trainer especializado em corrida e musculação. Ajuda atletas amadores e iniciantes a darem o primeiro passo e evoluírem de forma consistente.
+      </p>
+
+      <p>
+        Com acompanhamento próximo e estratégias claras, Lucas transforma a rotina de treino em um hábito prazeroso e eficiente, seja para corrida de rua, emagrecimento ou ganho de força.
+      </p>
+
+      <ul class="check-list">
+        <li><i class="fa-solid fa-check"></i> Corrida</li>
+        <li><i class="fa-solid fa-check"></i> Musculação</li>
+        <li><i class="fa-solid fa-check"></i> Condicionamento</li>
+        <li><i class="fa-solid fa-check"></i> Avaliação física</li>
+      </ul>
+
+      <a href="https://wa.me/5519991528271?text=Olá,%20quero%20saber%20mais%20sobre%20o%20acompanhamento" target="_blank" class="btn">
+        <i class="fa-brands fa-whatsapp"></i>
+        Falar com Lucas
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="servicos">
+  <div class="container">
+    <div class="section-title">
+      <span>Serviços</span>
+      <h2>Treino focado em você</h2>
+      <p>
+        Do iniciante ao corredor experiente, tudo pensado para sua evolução.
+      </p>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <i class="fa-solid fa-person-running"></i>
+        <h3>Treino de corrida</h3>
+        <p>Planilhas personalizadas para evolução na corrida, com segurança e constância.</p>
+      </article>
+
+      <article class="card">
+        <i class="fa-solid fa-dumbbell"></i>
+        <h3>Musculação</h3>
+        <p>Treino de força para complementar a corrida e prevenir lesões.</p>
+      </article>
+
+      <article class="card">
+        <i class="fa-solid fa-chart-line"></i>
+        <h3>Acompanhamento</h3>
+        <p>Suporte online e presencial, com ajustes conforme sua evolução.</p>
+      </article>
+
+      <article class="card">
+        <i class="fa-solid fa-mobile-screen"></i>
+        <h3>Time exclusivo</h3>
+        <p>Entre para o time de alunos e tenha acompanhamento prioritário.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="results" id="resultados">
+  <div class="container">
+    <div class="section-title">
+      <span>Resultados</span>
+      <h2>Evolução na corrida e na musculação</h2>
+      <p>
+        Veja como o treino integrado transforma o desempenho e a saúde.
+      </p>
+    </div>
+
+    <div class="gallery">
+      <article class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=800&q=80" alt="Aluno treinando musculação" loading="lazy">
+        <div class="caption">
+          <h3>Treino de força</h3>
+          <p>Base sólida para corrida e ganho de resistência.</p>
+        </div>
+      </article>
+
+      <article class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1?auto=format&fit=crop&w=800&q=80" alt="Treino de hipertrofia na academia" loading="lazy">
+        <div class="caption">
+          <h3>Evolução muscular</h3>
+          <p>Treinos organizados para performance e estética.</p>
+        </div>
+      </article>
+
+      <article class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=80" alt="Ambiente de academia com pesos" loading="lazy">
+        <div class="caption">
+          <h3>Corrida e saúde</h3>
+          <p>Mais disposição, resistência e qualidade de vida.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="plans" id="planos">
+  <div class="container">
+    <div class="section-title">
+      <span>Planos</span>
+      <h2>Escolha seu acompanhamento</h2>
+      <p>
+        Planos para quem quer começar ou já tem experiência em corrida e musculação.
+      </p>
+    </div>
+
+    <div class="plan-grid">
+      <article class="plan">
+        <h3>Plano Mensal</h3>
+        <div class="price">R$ 149<span>/mês</span></div>
+
+        <ul>
+          <li><i class="fa-solid fa-check"></i>Treino personalizado</li>
+          <li><i class="fa-solid fa-check"></i>Suporte pelo WhatsApp</li>
+          <li><i class="fa-solid fa-check"></i>Ajuste mensal</li>
+          <li><i class="fa-solid fa-check"></i>Orientação básica</li>
+        </ul>
+
+        <a href="https://wa.me/5519991528271?text=Tenho%20interesse%20no%20Plano%20Mensal" target="_blank" class="btn">
+          Quero esse plano
+        </a>
+      </article>
+
+      <article class="plan featured">
+        <div class="badge">Mais escolhido</div>
+        <h3>Plano Trimestral</h3>
+        <div class="price">R$ 397<span>/3 meses</span></div>
+
+        <ul>
+          <li><i class="fa-solid fa-check"></i>Treino personalizado</li>
+          <li><i class="fa-solid fa-check"></i>Suporte pelo WhatsApp</li>
+          <li><i class="fa-solid fa-check"></i>Ajustes quinzenais</li>
+          <li><i class="fa-solid fa-check"></i>Orientação alimentar</li>
+          <li><i class="fa-solid fa-check"></i>Acompanhamento de evolução</li>
+        </ul>
+
+        <a href="https://wa.me/5519991528271?text=Tenho%20interesse%20no%20Plano%20Trimestral" target="_blank" class="btn">
+          Quero esse plano
+        </a>
+      </article>
+
+      <article class="plan">
+        <h3>Plano Premium</h3>
+        <div class="price">R$ 597<span>/3 meses</span></div>
+
+        <ul>
+          <li><i class="fa-solid fa-check"></i>Treino completo</li>
+          <li><i class="fa-solid fa-check"></i>Suporte prioritário</li>
+          <li><i class="fa-solid fa-check"></i>Ajustes semanais</li>
+          <li><i class="fa-solid fa-check"></i>Avaliação e acompanhamento</li>
+          <li><i class="fa-solid fa-check"></i>Estratégia avançada</li>
+        </ul>
+
+        <a href="https://wa.me/5519991528271?text=Tenho%20interesse%20no%20Plano%20Premium" target="_blank" class="btn">
+          Quero esse plano
+        </a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials">
+  <div class="container">
+    <div class="section-title">
+      <span>Depoimentos</span>
+      <h2>O que os alunos dizem</h2>
+      <p>Histórias reais de evolução com o acompanhamento do Lucas.</p>
+    </div>
+
+    <div class="testimonial-grid">
+      <article class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p>“Comecei a correr com o Lucas e hoje já faço provas de 10km. Mudou minha vida!”</p>
+        <strong>Aluno 1</strong>
+      </article>
+
+      <article class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p>“O acompanhamento personalizado me deu disciplina e resultado. Recomendo demais.”</p>
+        <strong>Aluna 2</strong>
+      </article>
+
+      <article class="testimonial">
+        <div class="stars">★★★★★</div>
+        <p>“Musculação + corrida foi a combinação que faltava. Evolução constante.”</p>
+        <strong>Aluno 3</strong>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contato">
+  <div class="container">
+    <h2>Entre para o time</h2>
+    <p>
+      Fale com Lucas Fernandes no WhatsApp e descubra o melhor plano para você.
+    </p>
+
+    <a href="https://wa.me/5519991528271?text=Olá,%20Lucas!%20Quero%20começar%20meu%20acompanhamento" target="_blank" class="btn">
+      <i class="fa-brands fa-whatsapp"></i>
+      Chamar no WhatsApp
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container footer-content">
+    <div class="footer-brand">
+      <strong>Lucas <span>Fernandes</span></strong>
+      <p>Personal Trainer — Corrida, musculação e evolução.</p>
+    </div>
+
+    <div class="social-footer">
+      <a href="https://www.instagram.com/personal.lucasfernandes/?utm_source=ig_web_button_share_sheet" target="_blank" aria-label="Instagram de Lucas Fernandes">
+        <i class="fa-brands fa-instagram"></i>
+      </a>
+
+      <a href="https://wa.me/5519991528271" target="_blank" aria-label="WhatsApp de Lucas Fernandes">
+        <i class="fa-brands fa-whatsapp"></i>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const menuToggle = document.getElementById("menuToggle");
+  const mobileMenu = document.getElementById("mobileMenu");
+
+  menuToggle.addEventListener("click", () => {
+    mobileMenu.classList.toggle("active");
+
+    const isOpen = mobileMenu.classList.contains("active");
+    menuToggle.setAttribute("aria-expanded", isOpen);
+
+    menuToggle.innerHTML = isOpen
+      ? '<i class="fa-solid fa-xmark"></i>'
+      : '<i class="fa-solid fa-bars"></i>';
+  });
+
+  document.querySelectorAll(".mobile-menu a").forEach(link => {
+    link.addEventListener("click", () => {
+      mobileMenu.classList.remove("active");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+    });
+  });
+</script>
+
+</body>
+</html>
